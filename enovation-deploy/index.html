@@ -418,8 +418,58 @@ footer{background:#060606;padding:36px 60px;display:flex;align-items:center;just
         </div>
       </div>
     </div>
+    <div class="cat reveal visible" style="transition-delay:.3s">
+      <div class="cat-hd"><span class="cat-n">04</span><h3 class="cat-t">Project <em>Videos</em></h3><div class="cat-ln"></div></div>
+      <div class="vrow">
+      <div class="vcard"><video data-src="assets/videos/work01.mp4" poster="assets/videos/work01.jpg" muted loop playsinline preload="none"></video><div class="vov"><span class="fr-tag">Bathroom Remodeling</span><span class="fr-cap">Spa Bath &amp; Glass Shower</span></div><button class="vsnd" type="button" aria-label="Turn sound on" onclick="vidSound(this)">🔇</button></div>
+      <div class="vcard"><video data-src="assets/videos/work02.mp4" poster="assets/videos/work02.jpg" muted loop playsinline preload="none"></video><div class="vov"><span class="fr-tag">Bathroom Remodeling</span><span class="fr-cap">Marble Master Bath</span></div><button class="vsnd" type="button" aria-label="Turn sound on" onclick="vidSound(this)">🔇</button></div>
+      <div class="vcard"><video data-src="assets/videos/work03.mp4" poster="assets/videos/work03.jpg" muted loop playsinline preload="none"></video><div class="vov"><span class="fr-tag">Bathroom Remodeling</span><span class="fr-cap">Custom Walk-In Shower</span></div><button class="vsnd" type="button" aria-label="Turn sound on" onclick="vidSound(this)">🔇</button></div>
+      <div class="vcard"><video data-src="assets/videos/work04.mp4" poster="assets/videos/work04.jpg" muted loop playsinline preload="none"></video><div class="vov"><span class="fr-tag">Bathroom Remodeling</span><span class="fr-cap">Waterfront View Bath</span></div><button class="vsnd" type="button" aria-label="Turn sound on" onclick="vidSound(this)">🔇</button></div>
+      <div class="vcard"><video data-src="assets/videos/work05.mp4" poster="assets/videos/work05.jpg" muted loop playsinline preload="none"></video><div class="vov"><span class="fr-tag">Pools</span><span class="fr-cap">Luxury Pool &amp; Deck</span></div><button class="vsnd" type="button" aria-label="Turn sound on" onclick="vidSound(this)">🔇</button></div>
+      <div class="vcard"><video data-src="assets/videos/work06.mp4" poster="assets/videos/work06.jpg" muted loop playsinline preload="none"></video><div class="vov"><span class="fr-tag">Bathroom Remodeling</span><span class="fr-cap">Freestanding Tub Suite</span></div><button class="vsnd" type="button" aria-label="Turn sound on" onclick="vidSound(this)">🔇</button></div>
+      <div class="vcard"><video data-src="assets/videos/work07.mp4" poster="assets/videos/work07.jpg" muted loop playsinline preload="none"></video><div class="vov"><span class="fr-tag">New Construction</span><span class="fr-cap">Modern Home Exterior</span></div><button class="vsnd" type="button" aria-label="Turn sound on" onclick="vidSound(this)">🔇</button></div>
+      <div class="vcard"><video data-src="assets/videos/work08.mp4" poster="assets/videos/work08.jpg" muted loop playsinline preload="none"></video><div class="vov"><span class="fr-tag">Bathroom Remodeling</span><span class="fr-cap">Steam Shower</span></div><button class="vsnd" type="button" aria-label="Turn sound on" onclick="vidSound(this)">🔇</button></div>
+      <div class="vcard"><video data-src="assets/videos/work09.mp4" poster="assets/videos/work09.jpg" muted loop playsinline preload="none"></video><div class="vov"><span class="fr-tag">Bathroom Remodeling</span><span class="fr-cap">Seamless Glass Shower</span></div><button class="vsnd" type="button" aria-label="Turn sound on" onclick="vidSound(this)">🔇</button></div>
+      <div class="vcard"><video data-src="assets/videos/work10.mp4" poster="assets/videos/work10.jpg" muted loop playsinline preload="none"></video><div class="vov"><span class="fr-tag">Bathroom Remodeling</span><span class="fr-cap">Modern Spa Bath</span></div><button class="vsnd" type="button" aria-label="Turn sound on" onclick="vidSound(this)">🔇</button></div>
+      </div>
+      <p class="vhint">Tap 🔇 on any video to hear the audio</p>
+    </div>
   </div>
 </section>
+<style>
+.vrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#B89A5A #1A1A1A}
+.vcard{position:relative;flex:0 0 250px;aspect-ratio:9/16;scroll-snap-align:start;background:#111;overflow:hidden;border:1px solid rgba(184,154,90,.25)}
+.vcard video{width:100%;height:100%;object-fit:cover;display:block}
+.vov{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.8));display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.vsnd{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(184,154,90,.6);background:rgba(20,16,8,.75);color:#F5F2EC;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);transition:background .2s}
+.vsnd:hover,.vsnd.on{background:#B89A5A}
+.vhint{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,242,236,.45);margin-top:6px}
+@media(max-width:600px){.vcard{flex-basis:70vw}}
+</style>
+<script>
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('.vcard video'));
+  function load(v){if(!v.src&&v.dataset.src){v.src=v.dataset.src;}}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      var v=e.target;
+      if(e.isIntersecting){load(v);var p=v.play();if(p&&p.catch)p.catch(function(){});}
+      else{v.pause();}
+    });},{threshold:.5,rootMargin:'0px 200px'});
+    vids.forEach(function(v){io.observe(v);});
+  }else{vids.forEach(function(v){load(v);v.play();});}
+  window.vidSound=function(btn){
+    var v=btn.parentNode.querySelector('video');var turnOn=v.muted;
+    vids.forEach(function(o){o.muted=true;});
+    [].forEach.call(document.querySelectorAll('.vsnd'),function(b){b.textContent='🔇';b.classList.remove('on');b.setAttribute('aria-label','Turn sound on');});
+    if(turnOn){
+      v.muted=false;btn.textContent='🔊';btn.classList.add('on');btn.setAttribute('aria-label','Turn sound off');
+      try{if(typeof _bgAudio!=='undefined'&&_playing){toggleMusic();}}catch(e){}
+      v.play().catch(function(){});
+    }
+  };
+})();
+</script>
 <section id="testimonials">
   <div class="test-wrap">
     <div class="test-head reveal visible"><span class="eyebrow">Client Voices</span><h2 class="sec-title">What Our Clients <em>Say</em></h2></div>
